@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://88qhe8bkigvt" path="res://Scripts/char.gd" id="4_cn83p"]
 [ext_resource type="PackedScene" uid="uid://bx38obn351t0q" path="res://Scenes/Objects/battle_ui.tscn" id="4_mk7sy"]
 [ext_resource type="Texture2D" uid="uid://qx58t0bywcko" path="res://Sprites/windowTilemapBlack.png" id="4_slmbn"]
-[ext_resource type="FontFile" uid="uid://bq1l2ssc6lvqg" path="res://ThemesFonts/Final_Fantasy_I_-_NES.ttf" id="5_g3esw"]
+[ext_resource type="FontFile" uid="uid://bq1l2ssc6lvqg" path="res://Final_Fantasy_I_-_NES.ttf" id="5_g3esw"]
 [ext_resource type="Script" uid="uid://b3hbunm5nslb1" path="res://Scripts/enemy_names.gd" id="5_rtcjb"]
 [ext_resource type="Texture2D" uid="uid://byx4ibar66sjr" path="res://Sprites/Enemies/Small/imp.png" id="6_4hc7h"]
 [ext_resource type="Theme" uid="uid://cj2pg185bajwb" path="res://ff1_theme.tres" id="7_1bo53"]
@@ -24,7 +24,7 @@
 [ext_resource type="Script" uid="uid://bn1r0xchmywvp" path="res://Scripts/inventoryButton.gd" id="12_cv1yu"]
 [ext_resource type="Script" uid="uid://dw1cdtfoeu34i" path="res://Scripts/spellButton.gd" id="13_31olt"]
 [ext_resource type="Script" uid="uid://crkknbvc0jhj" path="res://Scripts/buttonRun.gd" id="13_srn1p"]
-[ext_resource type="Texture2D" uid="uid://ct3xhffdfmm2n" path="res://Sprites/Icons/HandCursor.png" id="16_q76jo"]
+[ext_resource type="Texture2D" uid="uid://ct3xhffdfmm2n" path="res://Sprites/HandCursor.png" id="16_q76jo"]
 [ext_resource type="Script" uid="uid://drabpcpg3ht7d" path="res://Scripts/itemButton.gd" id="19_12d8k"]
 [ext_resource type="Script" uid="uid://dch0dqump73p4" path="res://Scripts/enemyButton.gd" id="25_im4ol"]
 
@@ -2058,7 +2058,12 @@ texture_filter = 1
 position = Vector2(-15, 215)
 texture = ExtResource("16_q76jo")
 
+[node name="ActionBuffer" type="Timer" parent="." unique_id=723663703]
+wait_time = 0.5
+one_shot = true
+
 [connection signal="choose_monsters" from="." to="Background" method="_on_choose_monsters"]
 [connection signal="summon_monsters" from="Background" to="." method="_on_summon_monsters"]
 [connection signal="timeout" from="Timer" to="." method="_on_actiontimer_timeout"]
 [connection signal="animation_finished" from="AnimationPlayer0" to="." method="_on_animation_finished_char0"]
+[connection signal="timeout" from="ActionBuffer" to="." method="_on_action_buffer_timeout"]
