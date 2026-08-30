@@ -11,7 +11,7 @@
 [ext_resource type="Script" uid="uid://nsytpsxs6rxg" path="res://Scripts/Map/ArmorWeaponMenu/swap_button.gd" id="6_5b73j"]
 [ext_resource type="Script" uid="uid://88v82wys24ye" path="res://Scripts/Map/ArmorWeaponMenu/item_select.gd" id="7_qjtiw"]
 [ext_resource type="Script" uid="uid://emtbx6ixphw1" path="res://Scripts/Map/ArmorWeaponMenu/throw_button.gd" id="7_vywtc"]
-[ext_resource type="Texture2D" uid="uid://ct3xhffdfmm2n" path="res://Sprites/Icons/HandCursor.png" id="8_oules"]
+[ext_resource type="Texture2D" uid="uid://ct3xhffdfmm2n" path="res://Sprites/HandCursor.png" id="8_oules"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1jdtu"]
 
