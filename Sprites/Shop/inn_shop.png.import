@@ -17,7 +17,10 @@ dest_files=["res://.godot/imported/inn_shop.png-0fc391ba3438ba0c1639aa3ed05b3f06
 
 compress/mode=0
 compress/high_quality=false
+<<<<<<< HEAD
 compress/high_quality_mode=0
+=======
+>>>>>>> c7f32fa36a580968a1004eba361edfb813ae9e9b
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -26,8 +29,11 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
+<<<<<<< HEAD
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5
+=======
+>>>>>>> c7f32fa36a580968a1004eba361edfb813ae9e9b
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0
