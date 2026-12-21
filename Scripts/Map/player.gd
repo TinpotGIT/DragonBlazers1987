@@ -5,11 +5,8 @@ var sprite_node_pos_tween: Tween
 var rng = RandomNumberGenerator.new()
 var encounterID = 0
 
-<<<<<<< HEAD
-=======
 @export var tile_map_layer: TileMapLayer
 
->>>>>>> c7f32fa36a580968a1004eba361edfb813ae9e9b
 func _physics_process(delta: float) -> void:
 	if (get_parent().actionList == []):
 		if !sprite_node_pos_tween or !sprite_node_pos_tween.is_running():
@@ -25,20 +22,6 @@ func _physics_process(delta: float) -> void:
 				$AnimatedSprite2D.stop()
 
 func _move_choice(vector, animation):
-<<<<<<< HEAD
-	_move(vector)
-	$AnimatedSprite2D.play(animation)
-	_random_encounter()
-
-func _random_encounter():
-	var number = rng.randi_range(1, 500)
-	if number == 2:
-		get_tree().change_scene_to_file("res://Scenes/MainScenes/combat.tscn")
-		
-func _move(dir: Vector2):
-	if test_move(global_transform, dir * tile_size):
-		return
-=======
 	if is_tile_solid(vector):
 		return
 	var original_mask = collision_mask 
@@ -85,7 +68,6 @@ func _random_encounter():
 		get_tree().change_scene_to_file("res://Scenes/MainScenes/combat.tscn")
 		
 func _move(dir: Vector2):
->>>>>>> c7f32fa36a580968a1004eba361edfb813ae9e9b
 	global_position += dir * tile_size
 	$AnimatedSprite2D.global_position -= dir * tile_size
 		
