@@ -15,7 +15,7 @@ var global_hp = [[0, 0], [0, 0], [0, 0], [0, 0]]
 var global_resistances = [[],[],[],[]]
 
 var global_status = ["", "", "", ""]
-var gold = 0
+var gold = 150
 
 var global_item_inventory = []
 

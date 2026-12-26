@@ -26,7 +26,7 @@ var items = [
 	["Grande", [22, 5, 3], 0, 2000, ["None"],["FI","NI"], "res://Sprites/Icons/axe.png"],
 	["Argent", [25, 10, 4], 0, 4500, ["None"],["FI","NI"], "res://Sprites/Icons/axe.png"],
 	["Vive", [28, 15, 3], 18, 10000, ["Undead"],["FI","NI"], "res://Sprites/Icons/axe.png"],
-	["Cimeterr", [10, 10, 5], 0, 200, ["None"],["FI","TH","RM"], "res://Sprites/Icons/katana.png"],
+	["Cimeterre", [10, 10, 5], 0, 200, ["None"],["FI","TH","RM"], "res://Sprites/Icons/katana.png"],
 	["Fauchon", [15, 10, 5], 0, 450, ["None"],["FI","TH","RM"], "res://Sprites/Icons/katana.png"],
 	["Sasuke", [33, 35, 30], 0, 60000, ["None"],["NI"], "res://Sprites/Icons/katana.png"],
 	["Masamune", [56, 50, 10], 0, 60000, ["None"],["FI","TH","BB","RM","WM", "BM"], "res://Sprites/Icons/katana.png"],

@@ -59,9 +59,9 @@ func _on_summon_monsters(_chosenMonsters, _groupFormation) -> void:
 func _ready() -> void:
 	choose_monsters.emit(GlobalVariables.next_battle)
 	for i in range(4):
-		var char = get_node("Char" + str(i))
-		char.animationCheck(GlobalVariables.global_allies[teamFormation[i]])
-		char.idle()
+		var current_char = get_node("Char" + str(i))
+		current_char.animationCheck(GlobalVariables.global_allies[teamFormation[i]])
+		current_char.idle()
 	hideCursor()
 	onCharSelected()
 	checkAlive()
@@ -79,7 +79,6 @@ func _process(delta: float) -> void:
 			actionBack()
 
 func actionBack():
-	var formation = teamFormation
 	if currentAction == "None" and charSelectedID != 0:
 		currentAction = "Back"
 		var anPlayer : AnimationPlayer = get_node("AnimationPlayer0")

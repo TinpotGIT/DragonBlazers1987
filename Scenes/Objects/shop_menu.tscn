@@ -1,13 +1,19 @@
 [gd_scene format=3 uid="uid://dsep3pwcrsgyh"]
 
 [ext_resource type="Texture2D" uid="uid://sura2707nj7k" path="res://Sprites/NES - Final Fantasy - shop_sans_texte.png" id="1_crqtd"]
+[ext_resource type="Script" uid="uid://dc2m2wm3a4db4" path="res://Scripts/Shop/shop.gd" id="1_hhrql"]
 [ext_resource type="Texture2D" uid="uid://dhkrygv0x4d2b" path="res://Sprites/Shop/inn_shop.png" id="2_xtepn"]
 [ext_resource type="Texture2D" uid="uid://dcx1kd683775" path="res://Sprites/FF1_SANS_FOND_NOIR.png" id="3_7v1kl"]
 [ext_resource type="Script" uid="uid://88qhe8bkigvt" path="res://Scripts/combat/char.gd" id="4_hhrql"]
+[ext_resource type="Script" uid="uid://dylrknn7rl7ds" path="res://Scripts/combat/ItemMenu/items.gd" id="4_qijgx"]
 [ext_resource type="FontFile" uid="uid://bq1l2ssc6lvqg" path="res://ThemesFonts/Final_Fantasy_I_-_NES.ttf" id="5_8o8sb"]
 [ext_resource type="Texture2D" uid="uid://pdnovsc87fp2" path="res://Sprites/Icons/sword.png" id="6_u6o6g"]
 [ext_resource type="FontFile" uid="uid://dcl87yhexg5o3" path="res://ThemesFonts/coneria-pixel.otf" id="7_xreak"]
 [ext_resource type="Texture2D" uid="uid://ct3xhffdfmm2n" path="res://Sprites/HandCursor.png" id="8_xtepn"]
+[ext_resource type="Script" uid="uid://c6mjcm2p4mpox" path="res://Scripts/Shop/shop_item_button.gd" id="9_8o8sb"]
+[ext_resource type="Script" uid="uid://y3rftvsapkhj" path="res://Scripts/Shop/shop_buy_button.gd" id="10_xreak"]
+[ext_resource type="Script" uid="uid://ck15eypppi1ji" path="res://Scripts/Shop/shop_sell_button.gd" id="11_qijgx"]
+[ext_resource type="Script" uid="uid://bkrjtnmodx5o2" path="res://Scripts/Shop/shop_quit_button.gd" id="12_akjh0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4hc7h"]
 atlas = ExtResource("3_7v1kl")
@@ -456,6 +462,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_qijgx"]
+load_path = "res://.godot/imported/sword.png-06483377a125df2b2f2d3b8cf1e1ef06.ctex"
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5tnys"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_65syu"]
@@ -485,6 +494,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_hhrql")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=683349194]
 texture_filter = 1
@@ -495,6 +505,7 @@ texture = ExtResource("1_crqtd")
 texture_filter = 1
 position = Vector2(106, 84)
 texture = ExtResource("2_xtepn")
+script = ExtResource("4_qijgx")
 
 [node name="Char1" type="AnimatedSprite2D" parent="." unique_id=1983896952]
 z_index = 1
@@ -582,10 +593,10 @@ offset_right = 0.063999176
 offset_bottom = -0.09600067
 metadata/_edit_use_anchors_ = true
 
-[node name="Sword" type="Sprite2D" parent="ItemBox1/ItemName" unique_id=455622969]
+[node name="Icon" type="Sprite2D" parent="ItemBox1/ItemName" unique_id=455622969]
 texture_filter = 1
 position = Vector2(5, 7)
-texture = ExtResource("6_u6o6g")
+texture = SubResource("CompressedTexture2D_qijgx")
 
 [node name="Button" type="Button" parent="ItemBox1/ItemName" unique_id=2072387186]
 layout_mode = 1
@@ -595,6 +606,8 @@ anchor_right = 1.0134053
 anchor_bottom = 0.8999999
 offset_right = 0.007999897
 offset_bottom = 0.49999952
+focus_neighbor_top = NodePath("../../../ItemBox5/ItemName/Button")
+focus_neighbor_bottom = NodePath("../../../ItemBox2/ItemName/Button")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
@@ -613,6 +626,7 @@ theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_ad1md")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_r1sqc")
 text = "BOIS"
 alignment = 0
+script = ExtResource("9_8o8sb")
 metadata/_edit_use_anchors_ = true
 
 [node name="ItemPrice" type="RichTextLabel" parent="ItemBox1" unique_id=816991264]
@@ -651,7 +665,7 @@ offset_right = 0.063999176
 offset_bottom = -0.09600067
 metadata/_edit_use_anchors_ = true
 
-[node name="Sword" type="Sprite2D" parent="ItemBox2/ItemName" unique_id=1261440484]
+[node name="Icon" type="Sprite2D" parent="ItemBox2/ItemName" unique_id=1261440484]
 texture_filter = 1
 position = Vector2(5, 7)
 texture = ExtResource("6_u6o6g")
@@ -664,6 +678,8 @@ anchor_right = 1.0134053
 anchor_bottom = 0.8999999
 offset_right = 0.007999897
 offset_bottom = 0.49999952
+focus_neighbor_top = NodePath("../../../ItemBox1/ItemName/Button")
+focus_neighbor_bottom = NodePath("../../../ItemBox3/ItemName/Button")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
@@ -682,6 +698,7 @@ theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_ad1md")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_r1sqc")
 text = "BOIS"
 alignment = 0
+script = ExtResource("9_8o8sb")
 metadata/_edit_use_anchors_ = true
 
 [node name="ItemPrice" type="RichTextLabel" parent="ItemBox2" unique_id=1939793793]
@@ -720,7 +737,7 @@ offset_right = 0.063999176
 offset_bottom = -0.09600067
 metadata/_edit_use_anchors_ = true
 
-[node name="Sword" type="Sprite2D" parent="ItemBox3/ItemName" unique_id=205833565]
+[node name="Icon" type="Sprite2D" parent="ItemBox3/ItemName" unique_id=205833565]
 texture_filter = 1
 position = Vector2(5, 7)
 texture = ExtResource("6_u6o6g")
@@ -733,6 +750,8 @@ anchor_right = 1.0134053
 anchor_bottom = 0.8999999
 offset_right = 0.007999897
 offset_bottom = 0.49999952
+focus_neighbor_top = NodePath("../../../ItemBox2/ItemName/Button")
+focus_neighbor_bottom = NodePath("../../../ItemBox4/ItemName/Button")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
@@ -751,6 +770,7 @@ theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_ad1md")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_r1sqc")
 text = "BOIS"
 alignment = 0
+script = ExtResource("9_8o8sb")
 metadata/_edit_use_anchors_ = true
 
 [node name="ItemPrice" type="RichTextLabel" parent="ItemBox3" unique_id=692583345]
@@ -789,7 +809,7 @@ offset_right = 0.063999176
 offset_bottom = -0.09600067
 metadata/_edit_use_anchors_ = true
 
-[node name="Sword" type="Sprite2D" parent="ItemBox4/ItemName" unique_id=370504125]
+[node name="Icon" type="Sprite2D" parent="ItemBox4/ItemName" unique_id=370504125]
 texture_filter = 1
 position = Vector2(5, 7)
 texture = ExtResource("6_u6o6g")
@@ -802,6 +822,8 @@ anchor_right = 1.0134053
 anchor_bottom = 0.8999999
 offset_right = 0.007999897
 offset_bottom = 0.49999952
+focus_neighbor_top = NodePath("../../../ItemBox3/ItemName/Button")
+focus_neighbor_bottom = NodePath("../../../ItemBox5/ItemName/Button")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
@@ -820,6 +842,7 @@ theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_ad1md")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_r1sqc")
 text = "BOIS"
 alignment = 0
+script = ExtResource("9_8o8sb")
 metadata/_edit_use_anchors_ = true
 
 [node name="ItemPrice" type="RichTextLabel" parent="ItemBox4" unique_id=1055001634]
@@ -858,7 +881,7 @@ offset_right = 0.063999176
 offset_bottom = -0.09600067
 metadata/_edit_use_anchors_ = true
 
-[node name="Sword" type="Sprite2D" parent="ItemBox5/ItemName" unique_id=762048974]
+[node name="Icon" type="Sprite2D" parent="ItemBox5/ItemName" unique_id=762048974]
 texture_filter = 1
 position = Vector2(5, 7)
 texture = ExtResource("6_u6o6g")
@@ -871,6 +894,8 @@ anchor_right = 1.0134053
 anchor_bottom = 0.8999999
 offset_right = 0.007999897
 offset_bottom = 0.49999952
+focus_neighbor_top = NodePath("../../../ItemBox4/ItemName/Button")
+focus_neighbor_bottom = NodePath("../../../ItemBox1/ItemName/Button")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
@@ -889,6 +914,7 @@ theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_ad1md")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_r1sqc")
 text = "BOIS"
 alignment = 0
+script = ExtResource("9_8o8sb")
 metadata/_edit_use_anchors_ = true
 
 [node name="ItemPrice" type="RichTextLabel" parent="ItemBox5" unique_id=13454420]
@@ -953,6 +979,12 @@ anchor_bottom = 0.88616073
 offset_top = -0.024002075
 offset_right = 0.055999756
 offset_bottom = 0.49999952
+focus_neighbor_left = NodePath("../QuitButton")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath("../SellButton")
+focus_neighbor_bottom = NodePath(".")
+focus_next = NodePath("../SellButton")
+focus_previous = NodePath("../QuitButton")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
@@ -971,6 +1003,7 @@ theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_ad1md")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_r1sqc")
 text = "ACHETER"
 alignment = 0
+script = ExtResource("10_xreak")
 metadata/_edit_use_anchors_ = true
 
 [node name="SellButton" type="Button" parent="." unique_id=556744095]
@@ -983,6 +1016,12 @@ anchor_bottom = 0.88616073
 offset_top = -0.024002075
 offset_right = 0.07199097
 offset_bottom = 0.49999952
+focus_neighbor_left = NodePath("../BuyButton")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath("../QuitButton")
+focus_neighbor_bottom = NodePath(".")
+focus_next = NodePath("../QuitButton")
+focus_previous = NodePath("../BuyButton")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
@@ -1001,6 +1040,7 @@ theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_ad1md")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_r1sqc")
 text = "VENDRE"
 alignment = 0
+script = ExtResource("11_qijgx")
 metadata/_edit_use_anchors_ = true
 
 [node name="QuitButton" type="Button" parent="." unique_id=97522016]
@@ -1013,6 +1053,12 @@ anchor_bottom = 0.88616073
 offset_top = -0.024002075
 offset_right = 0.04798889
 offset_bottom = 0.49999952
+focus_neighbor_left = NodePath("../SellButton")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath("../BuyButton")
+focus_neighbor_bottom = NodePath(".")
+focus_next = NodePath("../BuyButton")
+focus_previous = NodePath("../SellButton")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
@@ -1031,9 +1077,13 @@ theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_ad1md")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_r1sqc")
 text = "SORTIR"
 alignment = 0
+script = ExtResource("12_akjh0")
 metadata/_edit_use_anchors_ = true
 
 [node name="HandCursor" type="Sprite2D" parent="." unique_id=113956973]
+z_index = 2
 texture_filter = 1
-position = Vector2(-19, 216)
+position = Vector2(-30, 212)
 texture = ExtResource("8_xtepn")
+
+[connection signal="pressed" from="BuyButton" to="." method="_on_buy_button_pressed"]
