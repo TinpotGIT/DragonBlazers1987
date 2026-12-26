@@ -441,7 +441,7 @@ offset_right = -439.07202
 offset_bottom = -0.055999756
 theme = SubResource("Theme_tyvb3")
 theme_override_font_sizes/normal_font_size = 25
-text = "CEINT.NOIR"
+text = "CEINT.Noir"
 horizontal_alignment = 1
 
 [node name="CharTitle4" type="RichTextLabel" parent="NewGameMenu" unique_id=302296012]
@@ -457,7 +457,7 @@ offset_right = -439.07202
 offset_bottom = -0.055999756
 theme = SubResource("Theme_tyvb3")
 theme_override_font_sizes/normal_font_size = 25
-text = "MAGE RGE"
+text = "MAGE Rge"
 horizontal_alignment = 1
 
 [node name="CharImg1" type="AnimatedSprite2D" parent="NewGameMenu" unique_id=816337917]

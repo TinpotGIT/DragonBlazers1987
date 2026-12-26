@@ -4,20 +4,24 @@ const tile_size: Vector2 = Vector2(16, 16)
 var sprite_node_pos_tween: Tween
 var rng = RandomNumberGenerator.new()
 var encounterID = 0
+var character = "fighter"
 
 @export var tile_map_layer: TileMapLayer
 
-func _physics_process(delta: float) -> void:
+func _ready() -> void:
+	get_main_character()
+
+func _physics_process(_delta: float) -> void:
 	if (get_parent().actionList == []):
 		if !sprite_node_pos_tween or !sprite_node_pos_tween.is_running():
 			if Input.is_action_pressed("ui_up"):
-				_move_choice(Vector2.UP, "walk_up")
+				_move_choice(Vector2.UP, character + "_walk_up")
 			elif Input.is_action_pressed("ui_down"):
-				_move_choice(Vector2.DOWN, "walk_down")
+				_move_choice(Vector2.DOWN, character + "_walk_down")
 			elif Input.is_action_pressed("ui_left"):
-				_move_choice(Vector2.LEFT, "walk_left")
+				_move_choice(Vector2.LEFT, character + "_walk_left")
 			elif Input.is_action_pressed("ui_right"):
-				_move_choice(Vector2.RIGHT, "walk_right")
+				_move_choice(Vector2.RIGHT, character + "_walk_right")
 			else:
 				$AnimatedSprite2D.stop()
 
@@ -28,16 +32,22 @@ func _move_choice(vector, animation):
 	_move(vector)
 	movement_animation_check(vector, animation)
 	if has_data(vector):
-		var data = get_tile_data(vector)
+		var data = get_tile_data()
 		enter_area(data.get_custom_data("area_data"))
 	
 	_random_encounter()
 	collision_mask = original_mask
 
+func get_main_character():
+	var GV = GlobalVariables
+	var characters = ["fighter", "thief", "bbelt", "rmage", "wmage", "bmage"]
+	character = characters[GV.global_allies[GV.team_formation[0]]]
+	$AnimatedSprite2D.play(character+"_walk_down")
+	
 func is_tile_solid(vector):
 	return test_move(global_transform, vector * tile_size)
 
-func get_tile_data(vector):
+func get_tile_data():
 	var hit_pos = global_position
 	var local_pos =  tile_map_layer.to_local(hit_pos)
 	var map_coords = tile_map_layer.local_to_map(local_pos)

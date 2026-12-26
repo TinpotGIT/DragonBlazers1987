@@ -2,7 +2,7 @@ extends Control
 
 var id = 0
 
-var classNames = ["COMBATTANT","VOLEUR","MOINE","MAGE ROUGE","MAGE BLANC","MAGE NOIR"]
+var classNames = ["COMBATTANT","VOLEUR","MOINE","MAGE Rouge","MAGE Blanc","MAGE Noir"]
 var animNames = ["warrior_idle","thief_idle","bbelt_idle","rmage_idle","wmage_idle","bmage_idle"]
 
 func getId(newId):

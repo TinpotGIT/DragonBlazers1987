@@ -8,7 +8,7 @@ var allies = [ally1, ally2, ally3, ally4]
 
 var save = {}
 
-var classNames = ["COMBATT.", "VOLEUR", "CEINT.NOIR", "MAGE RGE", "MAGE BLC", "MAGE NOIR"]
+var classNames = ["COMBATT.", "VOLEUR", "CEINT.Noir", "MAGE Rge", "MAGE Blanc", "MAGE Noir"]
 var classImgs = ["fighter", "thief", "bbelt", "rmage", "wmage", "bmage"]
 
 var defaultHP = [35, 30, 33, 1, 28, 25]

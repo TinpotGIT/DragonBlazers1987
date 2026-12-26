@@ -16,7 +16,7 @@
 [ext_resource type="FontFile" uid="uid://b7oskin6e3055" path="res://ThemesFonts/FinalFantasyINES.ttf" id="9_u7gkb"]
 [ext_resource type="Script" uid="uid://ba0tdeva8o6kp" path="res://Scripts/Map/MapMenu/formation_button.gd" id="10_lqm1p"]
 [ext_resource type="Script" uid="uid://b5toekwieo6qj" path="res://Scripts/Map/MapMenu/save_button.gd" id="12_ecxo3"]
-[ext_resource type="Texture2D" uid="uid://d3p70o45ptwip" path="res://Sprites/Tilemaps/windowTilemapBlue.png" id="17_73mrn"]
+[ext_resource type="Texture2D" uid="uid://d3p70o45ptwip" path="res://Sprites/windowTilemapBlue.png" id="17_73mrn"]
 [ext_resource type="AudioStream" uid="uid://oaochusba44l" path="res://Sounds/save_jingle.mp3" id="18_0dg1v"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wgefo"]
@@ -1099,7 +1099,7 @@ offset_left = 0.031999588
 offset_right = -0.008003235
 theme_override_fonts/normal_font = ExtResource("3_u7gkb")
 theme_override_font_sizes/normal_font_size = 25
-text = "Now Saving.... !"
+text = "Sauvegarde... !"
 metadata/_edit_use_anchors_ = true
 
 [node name="SFX" type="AudioStreamPlayer" parent="." unique_id=628748513]

@@ -60,6 +60,7 @@ func checkChosen(id):
 			get_node("CharacterBody2D/MapMenu/CharSlot" + str(storedID)).showCharInfo()
 			get_node("CharacterBody2D/MapMenu/CharSlot" + str(id)).showCharInfo()
 			actionList.pop_back()
+			$CharacterBody2D.get_main_character()
 
 func itemPressed():
 	actionList.append("Item")
