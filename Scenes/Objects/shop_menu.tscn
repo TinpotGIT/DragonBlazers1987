@@ -14,6 +14,10 @@
 [ext_resource type="Script" uid="uid://y3rftvsapkhj" path="res://Scripts/Shop/shop_buy_button.gd" id="10_xreak"]
 [ext_resource type="Script" uid="uid://ck15eypppi1ji" path="res://Scripts/Shop/shop_sell_button.gd" id="11_qijgx"]
 [ext_resource type="Script" uid="uid://bkrjtnmodx5o2" path="res://Scripts/Shop/shop_quit_button.gd" id="12_akjh0"]
+[ext_resource type="Script" uid="uid://cdgu4xoksl86u" path="res://Scenes/Objects/global_purchase_button.gd" id="15_4uoee"]
+[ext_resource type="Script" uid="uid://cp6s3f0t5tirk" path="res://Scenes/Objects/character_purchase_button.gd" id="16_eli21"]
+[ext_resource type="FontFile" uid="uid://bm3kdjamsjwew" path="res://ThemesFonts/Final-Fantasy.ttf" id="16_micnk"]
+[ext_resource type="Script" uid="uid://0wtqqf2csnlt" path="res://Scenes/Objects/cancel_purchase_button.gd" id="17_eli21"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4hc7h"]
 atlas = ExtResource("3_7v1kl")
@@ -699,6 +703,7 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_r1sqc")
 text = "BOIS"
 alignment = 0
 script = ExtResource("9_8o8sb")
+id = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="ItemPrice" type="RichTextLabel" parent="ItemBox2" unique_id=1939793793]
@@ -771,6 +776,7 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_r1sqc")
 text = "BOIS"
 alignment = 0
 script = ExtResource("9_8o8sb")
+id = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="ItemPrice" type="RichTextLabel" parent="ItemBox3" unique_id=692583345]
@@ -843,6 +849,7 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_r1sqc")
 text = "BOIS"
 alignment = 0
 script = ExtResource("9_8o8sb")
+id = 3
 metadata/_edit_use_anchors_ = true
 
 [node name="ItemPrice" type="RichTextLabel" parent="ItemBox4" unique_id=1055001634]
@@ -915,6 +922,7 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_r1sqc")
 text = "BOIS"
 alignment = 0
 script = ExtResource("9_8o8sb")
+id = 4
 metadata/_edit_use_anchors_ = true
 
 [node name="ItemPrice" type="RichTextLabel" parent="ItemBox5" unique_id=13454420]
@@ -969,16 +977,28 @@ theme_override_font_sizes/normal_font_size = 8
 fit_content = true
 metadata/_edit_use_anchors_ = true
 
-[node name="BuyButton" type="Button" parent="." unique_id=1302122847]
+[node name="ShopChoice" type="Control" parent="." unique_id=721726206]
+visible = false
+layout_mode = 1
+anchor_left = 0.0625
+anchor_top = 0.79464287
+anchor_right = 0.8825625
+anchor_bottom = 0.9111429
+offset_right = 0.063999176
+offset_bottom = -0.09600067
+metadata/_edit_use_anchors_ = true
+
+[node name="BuyButton" type="Button" parent="ShopChoice" unique_id=1302122847]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.09375
-anchor_top = 0.82600003
-anchor_right = 0.324
-anchor_bottom = 0.88616073
-offset_top = -0.024002075
-offset_right = 0.055999756
-offset_bottom = 0.49999952
+anchor_left = 0.038000003
+anchor_top = 0.26900002
+anchor_right = 0.319
+anchor_bottom = 0.808
+offset_left = 0.019999504
+offset_top = 0.005999565
+offset_right = 0.010002136
+offset_bottom = -0.0080013275
 focus_neighbor_left = NodePath("../QuitButton")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../SellButton")
@@ -1006,16 +1026,17 @@ alignment = 0
 script = ExtResource("10_xreak")
 metadata/_edit_use_anchors_ = true
 
-[node name="SellButton" type="Button" parent="." unique_id=556744095]
+[node name="SellButton" type="Button" parent="ShopChoice" unique_id=556744095]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.38671875
-anchor_top = 0.82600003
-anchor_right = 0.58175004
-anchor_bottom = 0.88616073
-offset_top = -0.024002075
-offset_right = 0.07199097
-offset_bottom = 0.49999952
+anchor_left = 0.395
+anchor_top = 0.26900002
+anchor_right = 0.633
+anchor_bottom = 0.808
+offset_left = 0.049995422
+offset_top = 0.005999565
+offset_right = 0.069992065
+offset_bottom = -0.0080013275
 focus_neighbor_left = NodePath("../BuyButton")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../QuitButton")
@@ -1043,16 +1064,17 @@ alignment = 0
 script = ExtResource("11_qijgx")
 metadata/_edit_use_anchors_ = true
 
-[node name="QuitButton" type="Button" parent="." unique_id=97522016]
+[node name="QuitButton" type="Button" parent="ShopChoice" unique_id=97522016]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.6484375
-anchor_top = 0.82600003
-anchor_right = 0.84356254
-anchor_bottom = 0.88616073
-offset_top = -0.024002075
-offset_right = 0.04798889
-offset_bottom = 0.49999952
+anchor_left = 0.71400005
+anchor_top = 0.26900002
+anchor_right = 0.943
+anchor_bottom = 0.808
+offset_left = 0.05999756
+offset_top = 0.005999565
+offset_right = -0.02999878
+offset_bottom = -0.0080013275
 focus_neighbor_left = NodePath("../SellButton")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../BuyButton")
@@ -1086,4 +1108,161 @@ texture_filter = 1
 position = Vector2(-30, 212)
 texture = ExtResource("8_xtepn")
 
-[connection signal="pressed" from="BuyButton" to="." method="_on_buy_button_pressed"]
+[node name="PurchaseConfirmation" type="Control" parent="." unique_id=1071260103]
+visible = false
+layout_mode = 1
+anchor_left = 0.02734375
+anchor_top = 0.74553573
+anchor_right = 0.96459377
+anchor_bottom = 0.92453575
+offset_right = 0.063999176
+offset_bottom = -0.09600067
+metadata/_edit_use_anchors_ = true
+
+[node name="ConfirmationButton" type="RichTextLabel" parent="PurchaseConfirmation" unique_id=25965422]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.008
+anchor_right = 1.0170001
+anchor_bottom = 0.47500002
+offset_left = -0.07999992
+offset_right = -0.08000183
+theme_override_fonts/normal_font = ExtResource("7_xreak")
+theme_override_font_sizes/normal_font_size = 9
+text = "Mettre l'achat dans quel inventaire?"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="GlobalButton" type="Button" parent="PurchaseConfirmation" unique_id=1266730399]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.02516667
+anchor_top = 0.45
+anchor_right = 0.2661667
+anchor_bottom = 0.8
+offset_left = -0.040000916
+offset_right = 0.11999512
+focus_neighbor_left = NodePath("../BackButton")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath("../CharacterButton")
+focus_neighbor_bottom = NodePath(".")
+focus_next = NodePath("../CharacterButton")
+focus_previous = NodePath("../BackButton")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("7_xreak")
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5tnys")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_65syu")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1cwtw")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_hoo13")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_t0hgs")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_u6d4m")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_87utl")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_bg0cl")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_i2wwm")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_ad1md")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_r1sqc")
+text = "GLOBALE"
+alignment = 0
+script = ExtResource("15_4uoee")
+metadata/_edit_use_anchors_ = true
+
+[node name="CharacterButton" type="Button" parent="PurchaseConfirmation" unique_id=828164310]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.32317707
+anchor_top = 0.45
+anchor_right = 0.6748334
+anchor_bottom = 0.8
+offset_left = 1.4375
+offset_right = 0.039978027
+focus_neighbor_left = NodePath("../GlobalButton")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath("../BackButton")
+focus_neighbor_bottom = NodePath(".")
+focus_next = NodePath("../BackButton")
+focus_previous = NodePath("../GlobalButton")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("7_xreak")
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5tnys")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_65syu")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1cwtw")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_hoo13")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_t0hgs")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_u6d4m")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_87utl")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_bg0cl")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_i2wwm")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_ad1md")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_r1sqc")
+text = "PERSONNAGE"
+alignment = 0
+script = ExtResource("16_eli21")
+metadata/_edit_use_anchors_ = true
+
+[node name="BackButton" type="Button" parent="PurchaseConfirmation" unique_id=1356237186]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.7315104
+anchor_top = 0.45
+anchor_right = 0.9790001
+anchor_bottom = 0.8
+offset_left = 1.4375
+offset_right = 0.039978027
+focus_neighbor_left = NodePath("../CharacterButton")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath("../GlobalButton")
+focus_neighbor_bottom = NodePath(".")
+focus_next = NodePath("../GlobalButton")
+focus_previous = NodePath("../CharacterButton")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("7_xreak")
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5tnys")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_65syu")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1cwtw")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_hoo13")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_t0hgs")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_u6d4m")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_87utl")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_bg0cl")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_i2wwm")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_ad1md")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_r1sqc")
+text = "ANNULER"
+alignment = 0
+script = ExtResource("17_eli21")
+metadata/_edit_use_anchors_ = true
+
+[node name="ExchangeSuccess" type="Timer" parent="." unique_id=256337588]
+
+[node name="TextSuccess" type="RichTextLabel" parent="." unique_id=483817160]
+visible = false
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.02296877
+anchor_top = 0.83521426
+anchor_right = 0.9762813
+anchor_bottom = 0.87492853
+offset_left = 0.11999512
+offset_top = -0.08799744
+offset_right = 0.07199097
+offset_bottom = 0.01600647
+theme_override_fonts/normal_font = ExtResource("16_micnk")
+theme_override_font_sizes/normal_font_size = 8
+text = "Merci pour votre achat!"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[connection signal="timeout" from="ExchangeSuccess" to="." method="_on_exchange_success_timeout"]

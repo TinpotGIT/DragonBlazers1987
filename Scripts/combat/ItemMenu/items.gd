@@ -4,6 +4,11 @@ extends Node2D
 # STATS SI ARME : [ATT, ACC, CRIT], TYPE
 # STATS SI ARMURE : [DEF, WEIGHT], RESIST
 
+var itemDescriptions = [
+	"Epée en bois",
+	""
+]
+
 var items = [
 	["", [0,0,0], 0, 0, ["None"], [], "res://Sprites/Icons/black.png"],
 	["Bois", [12, 0, 10], 0, 10, ["None"],["NI", "BB"], "res://Sprites/Icons/nunchuck.png"],

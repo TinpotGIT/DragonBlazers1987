@@ -9,9 +9,6 @@ var canSell = 0
 var menuActions = []
 var chosenItem = 0
 
-# Mode : BUY -> 0, SELL -> 1
-var currentMode = 0
-
 func loadShopItems(itemList):
 	for i in range(1, 6):
 		print("Gate 1")
@@ -19,19 +16,8 @@ func loadShopItems(itemList):
 		get_node("ItemBox" + str(i) + "/ItemName/Icon").texture = load(itemList[shopItems[i-1]][-1])
 		get_node("ItemBox" + str(i) + "/ItemPrice").text = str(itemList[shopItems[i-1]][3]) + "G"
 
-func loadWeapons(itemList):
-	for i in range(1, 6):
-		print("Gate 1")
-		get_node("ItemBox" + str(i) + "/ItemName/Button").text = itemList[shopItems[i-1]][0]
-		get_node("ItemBox" + str(i) + "/ItemName/Icon").texture = load(itemList[shopItems[i-1]][-1])
-		get_node("ItemBox" + str(i) + "/ItemPrice").text = str(itemList[shopItems[i-1]][3]) + "G"
-
-func loadArmor(itemList):
-	for i in range(1, 6):
-		print("Gate 1")
-		get_node("ItemBox" + str(i) + "/ItemName/Button").text = itemList[shopItems[i-1]][0]
-		get_node("ItemBox" + str(i) + "/ItemName/Icon").texture = load(itemList[shopItems[i-1]][-1])
-		get_node("ItemBox" + str(i) + "/ItemPrice").text = str(itemList[shopItems[i-1]][3]) + "G"
+func _on_item_focus_entered(id):
+	$Description = $Shopkeep.items[shopItems[id]]
 
 func loadGold():
 	gold = GlobalVariables.gold
@@ -40,27 +26,53 @@ func loadGold():
 func loadPurchaseMenu():
 	menuActions.append(0)
 	$ItemBox1/ItemName/Button.grab_focus()
-	currentMode = 0
 
-func purchaseItem(itemList, itemID):
+func purchaseItemGlobal(itemList, itemID):
 	var itemPrice = itemList[shopItems[itemID]][3]
 	if itemPrice <= gold:
 		gold -= itemPrice
 		GlobalVariables.global_item_inventory.append(itemID)
+		$Gold.text = str(gold) + "G"
+	showSuccess("Merci pour votre achat!")
 
-func loadAction(actionID):
-	match actionID:
-		1:
-			loadPurchaseMenu()
+func showSuccess(text):
+	$TextSuccess.text = text
+	$TextSuccess.show()
+	$ExchangeSuccess.start()
+
+func sell_check():
+	if canSell == 0:
+		$ShopChoice/SellButton.visible = false
+		$ShopChoice/BuyButton.position.x += 32
+		$ShopChoice/QuitButton.position.x -= 32
+
+func _on_item_button_pressed(id):
+	chosenItem = id
+	$ShopChoice.hide()
+	$PurchaseConfirmation.show()
+	$PurchaseConfirmation/BackButton.grab_focus()
+
+func _on_global_purchase_pressed():
+	$PurchaseConfirmation.hide()
+	$HandCursor.position.x -= 43
+	var itemList = $Shopkeep.items
+	purchaseItemGlobal(itemList, chosenItem)
 
 func _ready() -> void:
 	var itemList = $Shopkeep.items
-	$BuyButton.grab_focus()
+	sell_check()
 	loadShopItems(itemList)
 	loadGold()
+	$ShopChoice/BuyButton.grab_focus()
 
 func _on_button_focus_entered(extra_arg_0: NodePath) -> void:
 	$HandCursor.global_position = Vector2(get_node(extra_arg_0).global_position.x - 10, get_node(extra_arg_0).global_position.y + 10)
 
 func _on_buy_button_pressed() -> void:
-	loadAction(1)
+	loadPurchaseMenu()
+
+
+func _on_exchange_success_timeout() -> void:
+	$TextSuccess.hide()
+	$ShopChoice.show()
+	$ShopChoice/BuyButton.grab_focus()
