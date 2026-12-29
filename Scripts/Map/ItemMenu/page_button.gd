@@ -1,5 +1,9 @@
 extends Button
 
+func _ready() -> void:
+	var main = get_parent()
+	focus_entered.connect(main._on_page_button_focus_entered.bind(get_path()))
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if has_focus():

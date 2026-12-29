@@ -9,6 +9,16 @@
 [ext_resource type="Script" uid="uid://d4if5uyunj83x" path="res://Scripts/Map/ItemMenu/page_button.gd" id="8_3fdbd"]
 [ext_resource type="Texture2D" uid="uid://ct3xhffdfmm2n" path="res://Sprites/HandCursor.png" id="8_wqjck"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_w4gwo"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3fdbd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_brj2v"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rjil2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2f814"]
+
 [node name="ItemMenu" type="Control" unique_id=1386616496]
 layout_mode = 3
 anchors_preset = 0
@@ -69,9 +79,20 @@ anchor_top = 0.004464286
 anchor_right = 0.984375
 anchor_bottom = 0.1424643
 offset_bottom = -9.912003
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath(".")
+focus_next = NodePath(".")
+focus_previous = NodePath(".")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("7_w4gwo")
 theme_override_font_sizes/font_size = 7
+theme_override_styles/normal = SubResource("StyleBoxEmpty_w4gwo")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_3fdbd")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_brj2v")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_rjil2")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_2f814")
 text = "P.0"
 flat = true
 script = ExtResource("8_3fdbd")

@@ -73,8 +73,8 @@ func movement_animation_check(vector, animation):
 		$AnimatedSprite2D.play(animation)
 
 func _random_encounter():
-	var number = rng.randi_range(1, 500)
-	if number == 999:
+	var number = rng.randi_range(1, 40)
+	if number == 20:
 		get_tree().change_scene_to_file("res://Scenes/MainScenes/combat.tscn")
 		
 func _move(dir: Vector2):

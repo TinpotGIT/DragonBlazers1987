@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://ba6tnfi0ow4r0"]
+[gd_scene format=4 uid="uid://8gut2kc8nkp6"]
 
 [ext_resource type="TileSet" uid="uid://cpx614b2e5ypi" path="res://coneria.tres" id="1_h2enc"]
 [ext_resource type="Script" uid="uid://dhsh3nlplc01c" path="res://Scripts/Map/map.gd" id="1_osai2"]

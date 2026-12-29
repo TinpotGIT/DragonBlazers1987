@@ -74,7 +74,7 @@ func newSave():
 	for i in range(4):
 		save[str(i)] = {}
 		saveChar(allies[i], i)
-	save["Inventory"] = [0, 1, 2, 3, 4, 5]
+	save["Inventory"] = [0]
 	save["Gold"] = 400
 	print(str(save))
 	var save_file = FileAccess.open("res://savegame.save", FileAccess.WRITE)

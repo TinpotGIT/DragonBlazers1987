@@ -5,7 +5,7 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_suif2"]
 
-[node name="Item0" type="Control" unique_id=1021412110]
+[node name="Item0" type="Control" unique_id=1021412110 groups=["instanced_items"]]
 layout_mode = 3
 anchor_left = 0.051000003
 anchor_top = 0.125
@@ -15,7 +15,7 @@ offset_left = -2.0560007
 offset_right = -1.8800049
 offset_bottom = 0.048000336
 
-[node name="ItemButton" type="Button" parent="." unique_id=24791340 groups=["instanced_items"]]
+[node name="ItemButton" type="Button" parent="." unique_id=24791340]
 texture_filter = 1
 layout_mode = 1
 anchors_preset = -1

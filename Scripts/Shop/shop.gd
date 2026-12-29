@@ -17,7 +17,7 @@ func loadShopItems(itemList):
 		get_node("ItemBox" + str(i) + "/ItemPrice").text = str(itemList[shopItems[i-1]][3]) + "G"
 
 func _on_item_focus_entered(id):
-	$Description = $Shopkeep.items[shopItems[id]]
+	$Description.text = $Shopkeep.items[shopItems[id]][0]
 
 func loadGold():
 	gold = GlobalVariables.gold
