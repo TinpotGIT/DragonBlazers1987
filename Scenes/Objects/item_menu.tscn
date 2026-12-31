@@ -3,7 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://bsysmssahthp7" path="res://Sprites/background_objets_magies.png" id="1_4os5y"]
 [ext_resource type="Script" uid="uid://cp8204njxuvu0" path="res://Scripts/Map/ItemMenu/item_menu.gd" id="1_mr87m"]
 [ext_resource type="FontFile" uid="uid://bq1l2ssc6lvqg" path="res://ThemesFonts/Final_Fantasy_I_-_NES.ttf" id="2_fxj6x"]
-[ext_resource type="FontFile" uid="uid://bm3kdjamsjwew" path="res://ThemesFonts/Final-Fantasy.ttf" id="3_18rod"]
 [ext_resource type="Script" uid="uid://dylrknn7rl7ds" path="res://Scripts/combat/ItemMenu/items.gd" id="3_suif2"]
 [ext_resource type="FontFile" uid="uid://dcl87yhexg5o3" path="res://ThemesFonts/coneria-pixel.otf" id="7_w4gwo"]
 [ext_resource type="Script" uid="uid://d4if5uyunj83x" path="res://Scripts/Map/ItemMenu/page_button.gd" id="8_3fdbd"]
@@ -61,8 +60,8 @@ offset_left = -131.88
 offset_top = 152.912
 offset_right = -3.928009
 offset_bottom = 167.016
-theme_override_fonts/normal_font = ExtResource("3_18rod")
-theme_override_font_sizes/normal_font_size = 10
+theme_override_fonts/normal_font = ExtResource("7_w4gwo")
+theme_override_font_sizes/normal_font_size = 8
 fit_content = true
 horizontal_alignment = 1
 
@@ -74,11 +73,12 @@ texture = ExtResource("8_wqjck")
 [node name="Button" type="Button" parent="." unique_id=1341432686]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.89453125
+anchor_left = 0.87890625
 anchor_top = 0.004464286
-anchor_right = 0.984375
-anchor_bottom = 0.1424643
-offset_bottom = -9.912003
+anchor_right = 0.99200004
+anchor_bottom = 0.098000005
+offset_right = 0.04798889
+offset_bottom = 0.04799843
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath(".")
